@@ -10,7 +10,7 @@ public class SceneController : MonoBehaviour
 
     void Start()
     {
-        // 3 Наконец, мы назначаем метод StartGame нашего GenericManager на событие OnClick кнопки Start, которое создает экземпляр одиночки, когда на него ссылаются в методе Awake.
-        start.onClick.AddListener(GenericManager.Instance.StartGame);
+        // 3 Наконец, мы назначаем метод StartGame нашего SOManager на событие OnClick кнопки Start, которое создает экземпляр одиночки, когда на него ссылаются в методе Awake.
+        start.onClick.AddListener(SOManager.Instance.StartGame);
     }
 }
