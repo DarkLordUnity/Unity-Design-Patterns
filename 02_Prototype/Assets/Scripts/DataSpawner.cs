@@ -4,7 +4,7 @@ public class DataSpawner : MonoBehaviour
 {
     void Start()
     {
-        Enemy ogre = new Enemy(10, "RAWR", "Ogre");
+        Enemy ogre = new Enemy(10, "RAWR", "Ogre", new Item("Poison dart")); // Создаем экземпляр класса Enemy с именем ogre, урон 10, сообщение "RAWR", имя "Ogre" и предмет "Poison dart". 1. Добавили предмет new Item("Poison dart") в конструктор класса Enemy.
         ogre.Print();
 
 
@@ -16,11 +16,14 @@ public class DataSpawner : MonoBehaviour
         {
             clonedEnemy.Print();
 
-            // 1
+            // 1) 
             ogre.Name = "Monstrous Ogre";
             ogre.Damage = 30;
 
-            // 2
+            //2. Изменяется Name предмета после клонирования противника
+            ogre.Item.Name = "Potion";
+
+            // 2)
             ogre.Print();
             clonedEnemy.Print();
         }

@@ -17,16 +17,21 @@ public class Enemy : IPrototype //Интерфейс в объявлении к�
     public string Message;
     public string Name;
 
-    public Enemy(int dmg, string msg, string name)
+    // 1) Сначала мы добавляем поле Item в класс Enemy.
+    public Item Item;
+
+    public Enemy(int dmg, string msg, string name, Item item) //Конструктор класса Enemy, который принимает четыре параметра: dmg (урон), msg (сообщение), name (имя) и item (предмет). Конструктор используется для инициализации нового экземпляра класса Enemy с заданными значениями. 
     {
         this.Damage = dmg;
         this.Message = msg;
         this.Name = name;
+        // 2) Затем обновляем аргументы конструктора и задаем значение Item. 
+        this.Item = item;
     }
 
     public void Print()
     {
-        Debug.LogFormat($"{Message}! {Name} can hit for {Damage} HP.");
+        Debug.LogFormat($"{Message}! {Name} has a {Item.Name} and can hit for {Damage} HP."); //Выводит в консоль сообщение о враге, его имени, предмете и уроне. Наконец, обновляем метод Print для ссылки на имя Item
     }
 
     // 5 Затем реализуем метод интерфейса DeepClone и возвращаем значение заполнителя.
