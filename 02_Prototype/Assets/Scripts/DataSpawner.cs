@@ -4,34 +4,42 @@ public class DataSpawner : MonoBehaviour
 {
     void Start()
     {
-        Enemy ogre = new Enemy(10, "RAWR", "Ogre", new Item("Poison dart")); // Создаем экземпляр класса Enemy с именем ogre, урон 10, сообщение "RAWR", имя "Ogre" и предмет "Poison dart". 1. Добавили предмет new Item("Poison dart") в конструктор класса Enemy.
-        ogre.Print();
 
+        // создаем новый экземпляр factory, хранящий значения IPrototype
+        Factory<IPrototype> factory = new Factory<IPrototype>();
 
-        // 1 	Сперва мы присваиваем результат ShallowClone новой переменной IPrototype.
-        // IPrototype clonedPrototype = ogre.ShallowClone(); //ogre имеет тип Enemy. У класса Enemy уже реализован интерфейс: IPrototype, поэтому мы можем вызвать метод ShallowClone() для создания поверхностной копии объекта ogre.
-        IPrototype clonedPrototype = ogre.DeepClone(); // Добавили вызов метода DeepClone() для создания глубокой копии объекта ogre. Теперь clonedPrototype содержит новый объект Enemy с отдельным экземпляром Item
+        // инициализируем и добавляем два экземпляра оригиналов enemy в фабрику
+        // с помощью ключей string
+        factory["Ogre"] = new Enemy(10, "RAWR", "Ogre", new Item("Poison dart"));
+        factory["Knight"] = new Enemy(15, "To Arms!", "Ash Knight", new Item("Shuriken"));
 
-        // 2 Затем пытаемся привести клонированный объект IPrototype к типу Enemy и вызвать Print
-        if (clonedPrototype is Enemy clonedEnemy) // проверяет является ли объект, на который ссылается clonedPrototype, объектом типа Enemy? Если да — создать переменную clonedEnemy этого типа»
+        // Запрашиваем у фабрики экземпляры обоих базовых оригиналов врагов и выполняем их глубокое копирование
+        IPrototype ogrePrototype = (Enemy)factory["Ogre"].DeepClone(); // создаем глубокую копию оригинала Ogre
+        IPrototype knightPrototye = (Enemy)factory["Knight"].DeepClone(); // создаем глубокую копию оригинала Knight
+
+        // выводим в консоль свойства обоих клонированных врагов
+        if (ogrePrototype is Enemy ogreEnemy)
         {
-            clonedEnemy.Print();
-
-            // 1) 
-            ogre.Name = "Monstrous Ogre";
-            ogre.Damage = 30;
-
-            //2. Изменяется Name предмета после клонирования противника
-            ogre.Item.Name = "Potion";
-
-            // 2)
-            ogre.Print();
-            clonedEnemy.Print();
+            ogreEnemy.Print();
+            // Меняем свойства у оригинала внутри фабрики
+            if (factory["Ogre"] is Enemy originalOgre) //factory["Ogre"] - оригинальный экземпляр Ogre
+            {
+                originalOgre.Name = "Monstrous Ogre";
+                originalOgre.Damage = 30;
+                originalOgre.Item.Name = "Potion";
+                originalOgre.Print();
+            }
+            // Убеждаемся, что клон ogreEnemy сохранил старые значения
+            ogreEnemy.Print();
         }
-        // 3 Если приведение типа не удалось, выводим сообщение об ошибке в консоль.
-        else
+
+
+
+        if (knightPrototye is Enemy knightEnemy)
         {
-            Debug.Log("Failed to clone ogre. Cloned object is not an Enemy...");
+            knightEnemy.Print();
         }
+
+
     }
 }
