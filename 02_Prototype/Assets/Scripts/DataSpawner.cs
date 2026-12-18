@@ -9,7 +9,8 @@ public class DataSpawner : MonoBehaviour
 
 
         // 1 	Сперва мы присваиваем результат ShallowClone новой переменной IPrototype.
-        IPrototype clonedPrototype = ogre.ShallowClone(); //ogre имеет тип Enemy. У класса Enemy уже реализован интерфейс: IPrototype, поэтому мы можем вызвать метод ShallowClone() для создания поверхностной копии объекта ogre.
+        // IPrototype clonedPrototype = ogre.ShallowClone(); //ogre имеет тип Enemy. У класса Enemy уже реализован интерфейс: IPrototype, поэтому мы можем вызвать метод ShallowClone() для создания поверхностной копии объекта ogre.
+        IPrototype clonedPrototype = ogre.DeepClone(); // Добавили вызов метода DeepClone() для создания глубокой копии объекта ogre. Теперь clonedPrototype содержит новый объект Enemy с отдельным экземпляром Item
 
         // 2 Затем пытаемся привести клонированный объект IPrototype к типу Enemy и вызвать Print
         if (clonedPrototype is Enemy clonedEnemy) // проверяет является ли объект, на который ссылается clonedPrototype, объектом типа Enemy? Если да — создать переменную clonedEnemy этого типа»
