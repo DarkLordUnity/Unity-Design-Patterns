@@ -25,7 +25,7 @@ public abstract class BaseEnemy : MonoBehaviour, ICopy
     }
 
     // 3 Затем объявляем метод интерфейса Copy, который возвращает объект типа ICopy.
-    public ICopy Copy(Transform parent)
+    public ICopy Copy(Transform parent) // Сюда попадает параметр из PrefabSpawner.cs, который передается в метод Copy() при вызове factory["Ogre"].Copy(this.transform) или factory["Knight"].Copy(this.transform). Параметр parent используется для установки родительского объекта клона, чтобы он был частью иерархии объектов в сцене.
     {
         // 4 После этого создаем переменную clone и применяем метод Instantiate для копирования и возврата базовой копии.
         BaseEnemy clone = Instantiate(this);
