@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 //Этот код создает список фабрик, добавляет новый экземпляр каждой конкретной фабрики, которую мы создали, и заполняет UI-список в игровой сцене, создавая новый ButtonPrefab с информацией о каждом предмете. Мы сегментируем каждый вариант фабрики в скрипте Client, чтобы упростить процесс сборки и тестирования, но такой подход не является частью паттерна Фабричный метод
@@ -7,11 +8,17 @@ public class Client : MonoBehaviour
 
     void Start()
     {
-        //Вместо того чтобы заполнять список фабрик, мы можем просто вызвать CreateInventory, программно создать кнопки и назначить метод Equip каждого предмета на событие OnClick кнопки. Это сокращает объем информации, которую должен обрабатывать клиентский код, и упрощает процесс создания фабрики.
 
-        // 1 Сначала мы создаем новый экземпляр класса HealingFactory и вызываем CreateInventory, который возвращает список предметов.
-        var creator = new HealingFactory();
-        var items = creator.CreateInventory();
+        // 1 Сначала мы создаем новый экземпляр класса ParameterizedCreator.
+        var itemFactory = new ParameterizedCreator();
+
+        // 2 Далее добавляем список предметов и заполняем его с помощью метода Create и типов предметов.
+        List<IItem> items = new List<IItem>()
+        {
+            itemFactory.Create("Normal"),
+            itemFactory.Create("Rare"),
+            itemFactory.Create("Rare")
+        };
 
         // 2 Далее проходим циклом по списку items и создаем новый префаб кнопки для каждого.
         foreach (IItem item in items)
