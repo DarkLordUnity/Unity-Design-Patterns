@@ -1,18 +1,16 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-
+//Настраивает каждый предмет фабрики, присваивая ему имя GameObject, событие OnClick и кнопку Text
 public class ItemButton : MonoBehaviour
 {
-    //public void Configure(Item item)
-    //{
-    //    this.gameObject.name = $"{item.GetType().Name} (UI)";
+    public void Configure(IItem item)
+    {
+        this.gameObject.name = $"{item.GetType().Name} (UI)"; //Присваиваем имя GameObject кнопки в соответствии с именем предмета, который она представляет. Это полезно для отладки и организации объектов в иерархии сцены.
 
-    //    var button = GetComponent<Button>();
-    //    button.onClick.AddListener(item.Equip);
+        var button = GetComponent<Button>();
+        button.onClick.AddListener(item.Equip); //Добавляем слушатель события OnClick к кнопке, который вызывает метод Equip предмета, когда кнопка нажата. Это позволяет игроку взаимодействовать с предметами через пользовательский интерфейс. Почему метод Equip вызывается без скобок? Потому что мы передаем ссылку на метод Equip, а не вызываем его напрямую. Когда кнопка нажата, Unity вызывает этот метод автоматически.
 
-    //    var text = GetComponentInChildren<Text>();
-    //    text.text = $"{item.GetType().Name} (Item)";
-    //}
+        var text = GetComponentInChildren<Text>(); //Находим компонент Text внутри кнопки, чтобы изменить его текстовое содержимое. Это позволяет нам отображать имя предмета на кнопке, чтобы игрок мог видеть, какой предмет он выбирает. GetComponentInChildren ищет компонент Text в дочерних объектах кнопки, что удобно, если текст, как дочерний элемент находится внутри кнопки в иерархии объектов.
+        text.text = $"{item.GetType().Name} (Item)"; //Устанавливаем текст кнопки в соответствии с именем предмета, который она представляет. Это позволяет игроку видеть, какой предмет он выбирает из списка кнопок. Мы используем GetType().Name для получения имени класса предмета, что позволяет нам динамически отображать имя предмета на кнопке без необходимости жестко кодировать его.
+    }
 }
