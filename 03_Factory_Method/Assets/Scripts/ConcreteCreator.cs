@@ -35,3 +35,19 @@ public class ConcreteCreator
 
 }
 
+//Давайте посмотрим, как этот новый подход повышает эффективность. Допустим, мы хотим создать фабрику, которая будет производить только исцеляющие предметы (то есть только зелья). 
+// 1 Сперва мы объявляем новый подкласс ConcreteCreator под названием HealingFactory.
+public class HealingFactory : ConcreteCreator
+{
+    // 2 Далее переопределяем стандартный метод NormalItem и возвращаем Potion вместо Pebble.
+    public override IItem NormalItem()
+    {
+        return new Potion();
+    }
+
+    // 3 Затем переопределяем стандартный метод RareItem и возвращаем Potion вместо CursedKnife.
+    public override IItem RareItem()
+    {
+        return new Potion();
+    }
+}
