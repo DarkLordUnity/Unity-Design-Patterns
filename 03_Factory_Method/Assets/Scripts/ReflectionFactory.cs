@@ -23,14 +23,13 @@ public class ReflectionFactory
     {
 
         // 2) После этого инициализируем Spawner с новым объектом GameObject и обновляем свойство name.
-        Spawner = new GameObject();
-        Spawner.name = "Reflection Factory";
+        Spawner = new GameObject("Reflection Factory");
 
 
         var itemTypes = Assembly.GetAssembly(typeof(IItem)).GetTypes(); //Используем класс Assembly для получения всех типов классов IItem в проекте. Тут мы используем метод GetAssembly для получения всех типов в сборке, а затем фильтруем их с помощью LINQ, чтобы оставить только те типы, которые реализуют интерфейс IItem и не являются интерфейсами.  GetTypes() - Возвращает массив всех типов, определенных в сборке. Assembly.GetAssembly(typeof(IItem)) - Получает сборку, в которой определен тип IItem. typeof(IItem) - Получает объект Type для интерфейса IItem. Assembly - Класс, представляющий сборку (сборку .NET), который позволяет получать информацию о типах, ресурсах и других элементах сборки.
 
         // 4 После этого фильтруем все типы, отбрасывая интерфейсы, и возвращаем объекты, реализовавшие интерфейс IItem.
-        var filteredItems = itemTypes.Where(item => !item.IsInterface && typeof(IItem).IsAssignableFrom(item));
+        var filteredItems = itemTypes.Where(item => !item.IsInterface && !item.IsAbstract && typeof(IItem).IsAssignableFrom(item));
 
         // 5 Наконец, проходим циклом по списку отфильтрованных предметов и добавляем временное имя типа предмета и тип в словарь предметов.
         foreach (var type in filteredItems)
@@ -43,20 +42,19 @@ public class ReflectionFactory
     // 6 Далее добавляем метод Create, который принимает строковый параметр itemName и возвращает экземпляр IItem. Внутри метода мы проверяем, содержит ли словарь _items ключ с именем itemName. Если да, то мы получаем соответствующий тип из словаря и создаем новый экземпляр этого типа с помощью Activator.CreateInstance. Если ключ не найден, возвращаем null.
 
     // 1 Сначала мы добавляем публичный метод Create, который принимает строковый параметр, и возвращаем IItem.
-    public IItem Create(string itemName, GameObject model, Vector3 position) // 3) Добавили параметры model и position, чтобы метод Create мог создавать экземпляры предметов с заданной моделью и позицией.
+    public IItem Create(ItemData data) // 3) Добавили параметр ItemData data
     {
-        // 2 Далее проверяем, есть ли имя предмета в словаре _items.
-        if (_items.ContainsKey(itemName))
+        // 2 Далее проверяем
+        if (data != null && _items.TryGetValue(data.ItemName, out Type type))
         {
-            // 3 Если предмет существует, преобразуем его в новую переменную Type.
-            Type type = _items[itemName];
+
 
             // 4) Затем мы создаем экземпляр элемента GameObject, используя параметр model, и добавляем соответствующий скрипт item в качестве компонента.
-            var obj = GameObject.Instantiate(model);
+            var obj = GameObject.Instantiate(data.Model);
             var item = obj.AddComponent(type) as IItem; //Добавляем компонент типа type к объекту obj и приводим его к интерфейсу IItem. Мы используем ключевое слово as для приведения типа, чтобы убедиться, что созданный компонент действительно реализует интерфейс IItem. Если приведение типа не удается, переменная item будет равна null. 
 
             // 5) Наконец, устанавливаем позицию и родителя объекта предмета, а затем возвращаем скрипт компонента элемента.
-            obj.transform.position = position;
+            obj.transform.position = data.SpawnPosition;
             obj.transform.SetParent(Spawner.transform);
 
             return obj.GetComponent(type) as IItem;
