@@ -9,17 +9,15 @@ public class Client : MonoBehaviour
     void Start()
     {
 
-        // 1 Сначала мы создаем новый экземпляр класса ParameterizedCreator.
-        var itemFactory = new NoobFactory();
+        // 1 Сначала мы создаем новый экземпляр класса ReflectionFactory.
+        var itemFactory = new ReflectionFactory();
 
         // 2 Далее добавляем список предметов и заполняем его с помощью метода Create и типов предметов.
         List<IItem> items = new List<IItem>()
         {
-
-        itemFactory.Create("Normal"),
-        itemFactory.Create("Rare"),
-        // 2
-        itemFactory.Create("Healing")
+        itemFactory.Create("Pebble"),
+        itemFactory.Create("CursedKnife"),
+        itemFactory.Create("Potion")
         };
 
         // 2 Далее проходим циклом по списку items и создаем новый префаб кнопки для каждого.
