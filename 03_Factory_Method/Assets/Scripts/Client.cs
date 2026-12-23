@@ -6,27 +6,29 @@ public class Client : MonoBehaviour
 {
     public ItemButton ButtonPrefab; //Ссылка на префаб кнопки, который будет использоваться для создания кнопок в UI. Этот префаб должен быть настроен в Unity и содержать компонент Button и дочерний компонент Text для отображения имени предмета.
 
+    // 1. Сперва мы добавляем публичные поля для префабов игровых объектов Pebble, CursedKnife и Potion. Эти поля будут использоваться для создания экземпляров соответствующих предметов в сцене. Мы можем настроить эти поля в Unity, перетащив соответствующие префабы в инспектор.
+    public GameObject PebbleModel;
+    public GameObject KnifeModel;
+    public GameObject PotionModel;
+
     void Start()
     {
 
-        // 1 Сначала мы создаем новый экземпляр класса ReflectionFactory.
-        var itemFactory = new ReflectionFactory();
-
-        // 2 Далее добавляем список предметов и заполняем его с помощью метода Create и типов предметов.
-        List<IItem> items = new List<IItem>()
+        List<AbstractCreator> factories = new List<AbstractCreator>()
         {
-        itemFactory.Create("Pebble"),
-        itemFactory.Create("CursedKnife"),
-        itemFactory.Create("Potion")
+            // 2 Далее мы создаем список фабрик, добавляя новый экземпляр каждой конкретной фабрики, которую мы создали ранее. Каждая фабрика принимает соответствующий префаб игрового объекта в качестве аргумента конструктора. Это позволяет нам создавать экземпляры предметов с использованием конкретных фабрик.
+            new PebbleFactory(PebbleModel),
+            new CursedKnifeFactory(KnifeModel),
+            new PotionFactory(PotionModel)
         };
 
         // 2 Далее проходим циклом по списку items и создаем новый префаб кнопки для каждого.
-        foreach (IItem item in items)
+        foreach (AbstractCreator factory in factories)
         {
             // 3 Создаем новую кнопку, используя ButtonPrefab.
             var button = Instantiate(ButtonPrefab); //Почему мы используем Instantiate? Потому что мы создаем новый экземпляр ButtonPrefab, который является префабом кнопки в Unity. Это позволяет нам создавать новые кнопки в игровом интерфейсе для каждого предмета, который мы хотим отобразить. Instantiate создает копию указанного объекта (в данном случае ButtonPrefab) и возвращает ссылку на новый объект, который мы можем настроить и использовать в сцене. Создаётся копия кнопки вместе с её дочерним объектом Text.
 
-
+            IItem item = factory.Create(); //Создаем новый предмет, используя метод Create() фабрики. Этот метод возвращает экземпляр предмета, который реализует интерфейс IItem. Мы используем полиморфизм, чтобы работать с предметами через общий интерфейс IItem, не заботясь о конкретных классах предметов.
 
             // 4 И наконец, передаем новый предмет в метод Configure кнопки и устанавливаем его родителя.
             button.Configure(item);
