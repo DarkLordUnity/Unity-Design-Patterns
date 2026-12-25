@@ -2,9 +2,10 @@
 public class Client
 {
     // 1 Сперва мы объявляем приватную переменную для хранения экземпляра фабрики, передаваемого в конструктор.
-    private IAbstractFactory factory;
+    //Сначала мы изменяем тип фабрики переменной и параметра конструктора на AbstractRecipeFactory.
+    private AbstractRecipeFactory factory;
     // 2 Затем добавляем конструктор класса с параметризованной фабрикой и устанавливаем поле экземпляра.
-    public Client(IAbstractFactory factory)
+    public Client(AbstractRecipeFactory factory)
     {
         this.factory = factory;
     }
@@ -12,13 +13,11 @@ public class Client
     // 3 Далее создаем метод для работы с интерфейсами фабрики и продуктов.
     public void ExecuteFactoryProcesses()
     {
-        // 4 После этого запрашиваем новый экземпляр классов кузницы и торговца фабрики.
-        var forge = factory.CreateForgeSystem();
-        var merchant = factory.CreateMerchantSystem();
+        // 4 Далее применяем метод фабрики для создания и хранения предмета и материала.
+        var item = factory.GetItem();
+        var material = factory.GetMaterial();
 
-        // 5 И наконец, вызываем методы Craft и Buy для продуктов кузницы и торговца.
-        merchant.Buy();
-        forge.Craft();
-
+        // 5 Затем вызываем метод Upgrade предмета и передаем в него материал.
+        item.Upgrade(material);
     }
 }

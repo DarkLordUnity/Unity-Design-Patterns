@@ -4,8 +4,8 @@ public class CraftingSystem : MonoBehaviour
 {
     void Start()
     {
-        // 1 Здесь мы объявляем новый экземпляр конкретного класса BlacksmithFactory.
-        var factory = new BlacksmithFactory(); //Можем изменить фабрику BlacksmithFactory на FusionFactory для протестирования создания предметов слияния.
+        // 1 Здесь мы объявляем новый экземпляр конкретного класса IronSwordUpgrade.
+        var factory = new IronSwordUpgrade(); //Можем изменить фабрику IronSwordUpgrade на DragoniteLanceUpgrade для протестирования создания предметов слияния.
 
         // 2 Затем создаем новый экземпляр клиента и передаем фабрику в конструктор.
         var client = new Client(factory);
